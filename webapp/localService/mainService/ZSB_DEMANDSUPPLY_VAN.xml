@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../../sap/zsb_demandsupply/$metadata">
+        <edmx:Include Namespace="ZSB_DEMANDSUPPLY" Alias="SAP"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="zsb_demandsupply_van.v1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotations Target="cds_zsd_demandsupply.ZCE_DemandSupplyType">
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.ReferenceFacet">
+                            <PropertyValue Property="Label" String="Demand &amp; Supply"/>
+                            <PropertyValue Property="ID" String="idinformation"/>
+                            <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.HeaderInfo">
+                    <Record>
+                        <PropertyValue Property="TypeName" String="FFNA Demand &amp; Supply"/>
+                        <PropertyValue Property="TypeNamePlural" String="FFNA Demand &amp; Supply"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="Material"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.Identification">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Plant"/>
+                            <PropertyValue Property="Value" Path="Plant"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Item Number"/>
+                            <PropertyValue Property="Value" Path="Material"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Item Desc"/>
+                            <PropertyValue Property="Value" Path="material_desc"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Std. Cost"/>
+                            <PropertyValue Property="Value" Path="std_cost"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Planner ID"/>
+                            <PropertyValue Property="Value" Path="MRPCONTROLLER"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Planner Name"/>
+                            <PropertyValue Property="Value" Path="planner_name"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Primary Vendor"/>
+                            <PropertyValue Property="Value" Path="primary_vendor"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Product Type"/>
+                            <PropertyValue Property="Value" Path="product_type"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Flag"/>
+                            <PropertyValue Property="Value" Path="flag"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Product Class"/>
+                            <PropertyValue Property="Value" Path="product_class"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Product Line"/>
+                            <PropertyValue Property="Value" Path="product_line"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Order Point Quantity"/>
+                            <PropertyValue Property="Value" Path="ord_pnt_qty"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Order Multiple"/>
+                            <PropertyValue Property="Value" Path="ord_multiple"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="MB"/>
+                            <PropertyValue Property="Value" Path="mb"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Qty. On Hand"/>
+                            <PropertyValue Property="Value" Path="QtyOnHand"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Qty. On Hand Value"/>
+                            <PropertyValue Property="Value" Path="QtyHandValue"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Open POs"/>
+                            <PropertyValue Property="Value" Path="OpenPOs"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Production Order Supply"/>
+                            <PropertyValue Property="Value" Path="ProdOrderSupply"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Total Supply"/>
+                            <PropertyValue Property="Value" Path="TotalSupply"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply Value"/>
+                            <PropertyValue Property="Value" Path="SupplyValue"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Un-consumed Forecast"/>
+                            <PropertyValue Property="Value" Path="UnconsumeForcst"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Dependent Forecast"/>
+                            <PropertyValue Property="Value" Path="dependentForcst"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Sales Firm"/>
+                            <PropertyValue Property="Value" Path="SalesFirm"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="MRP Planned Supply"/>
+                            <PropertyValue Property="Value" Path="MRPPlannedSply"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Production Order Demand"/>
+                            <PropertyValue Property="Value" Path="ProductionOrder"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Total Backlog &amp; Production Order Demand"/>
+                            <PropertyValue Property="Value" Path="TotalBacklog"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply/Demand Qty against backlog"/>
+                            <PropertyValue Property="Value" Path="SplyDmndqty"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply/Demand value against backlog"/>
+                            <PropertyValue Property="Value" Path="SplyDmndqValue"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply/Demand Qty agnst bcklg &amp; Forecast"/>
+                            <PropertyValue Property="Value" Path="SplyDmndqtyFrcst"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply/Demand Value agnst bcklg &amp; Frcst"/>
+                            <PropertyValue Property="Value" Path="SplyDmndvalueFrcst"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Pushout cancel POs Against Backlog"/>
+                            <PropertyValue Property="Value" Path="PushoutCancelPO"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Pushout cancel POs Value Against Backlog"/>
+                            <PropertyValue Property="Value" Path="PushoutCancelPOValue"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Pushout/Cancel POs Value Against Bcklg &amp; Frcst"/>
+                            <PropertyValue Property="Value" Path="AH"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Cancel POs Against Backlog &amp; Frcst"/>
+                            <PropertyValue Property="Value" Path="AG"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Plant"/>
+                            <PropertyValue Property="Value" Path="Plant"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Item Number"/>
+                            <PropertyValue Property="Value" Path="Material"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Item Desc"/>
+                            <PropertyValue Property="Value" Path="material_desc"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Std. Cost"/>
+                            <PropertyValue Property="Value" Path="std_cost"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Planner ID"/>
+                            <PropertyValue Property="Value" Path="MRPCONTROLLER"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Planner Name"/>
+                            <PropertyValue Property="Value" Path="planner_name"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Primary Vendor"/>
+                            <PropertyValue Property="Value" Path="primary_vendor"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Product Type"/>
+                            <PropertyValue Property="Value" Path="product_type"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Flag"/>
+                            <PropertyValue Property="Value" Path="flag"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Product Class"/>
+                            <PropertyValue Property="Value" Path="product_class"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Product Line"/>
+                            <PropertyValue Property="Value" Path="product_line"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Order Point Quantity"/>
+                            <PropertyValue Property="Value" Path="ord_pnt_qty"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Order Multiple"/>
+                            <PropertyValue Property="Value" Path="ord_multiple"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="MB"/>
+                            <PropertyValue Property="Value" Path="mb"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Qty. On Hand"/>
+                            <PropertyValue Property="Value" Path="QtyOnHand"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Qty. On Hand Value"/>
+                            <PropertyValue Property="Value" Path="QtyHandValue"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Open POs"/>
+                            <PropertyValue Property="Value" Path="OpenPOs"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Production Order Supply"/>
+                            <PropertyValue Property="Value" Path="ProdOrderSupply"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Total Supply"/>
+                            <PropertyValue Property="Value" Path="TotalSupply"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply Value"/>
+                            <PropertyValue Property="Value" Path="SupplyValue"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Un-consumed Forecast"/>
+                            <PropertyValue Property="Value" Path="UnconsumeForcst"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Dependent Forecast"/>
+                            <PropertyValue Property="Value" Path="dependentForcst"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Sales Firm"/>
+                            <PropertyValue Property="Value" Path="SalesFirm"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="MRP Planned Supply"/>
+                            <PropertyValue Property="Value" Path="MRPPlannedSply"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Production Order Demand"/>
+                            <PropertyValue Property="Value" Path="ProductionOrder"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Total Backlog &amp; Production Order Demand"/>
+                            <PropertyValue Property="Value" Path="TotalBacklog"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply/Demand Qty against backlog"/>
+                            <PropertyValue Property="Value" Path="SplyDmndqty"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply/Demand value against backlog"/>
+                            <PropertyValue Property="Value" Path="SplyDmndqValue"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply/Demand Qty agnst bcklg &amp; Forecast"/>
+                            <PropertyValue Property="Value" Path="SplyDmndqtyFrcst"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Supply/Demand Value agnst bcklg &amp; Frcst"/>
+                            <PropertyValue Property="Value" Path="SplyDmndvalueFrcst"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Pushout cancel POs Against Backlog"/>
+                            <PropertyValue Property="Value" Path="PushoutCancelPO"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Pushout cancel POs Value Against Backlog"/>
+                            <PropertyValue Property="Value" Path="PushoutCancelPOValue"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Pushout/Cancel POs Value Against Bcklg &amp; Frcst"/>
+                            <PropertyValue Property="Value" Path="AH"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="Cancel POs Against Backlog &amp; Frcst"/>
+                            <PropertyValue Property="Value" Path="AG"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>Material</PropertyPath>
+                        <PropertyPath>MRPCONTROLLER</PropertyPath>
+                        <PropertyPath>Plant</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="_Entities"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
